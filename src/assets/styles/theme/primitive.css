@@ -1,0 +1,114 @@
+@theme static {
+	/* ===============================* Primitive (Brand) *===============================
+	   Every ramp runs 5 (lightest tint) → 90 (deepest shade). Semantic tokens pick a step from
+	   here; nothing outside `semantic.css` should reference a primitive directly. */
+
+	/* Primary — deep azure. The single accent of the system: it carries brand, focus and every
+	   "this is the action" signal, so it is the one hue allowed to appear on a large surface. */
+	--color-primary-5: #f1f8f5;
+	--color-primary-10: #dfefe9;
+	--color-primary-20: #bcdfd2;
+	--color-primary-30: #8ec9b7;
+	--color-primary-40: #58ac98;
+	--color-primary-50: #328b79;
+	--color-primary-60: #217565;
+	--color-primary-70: #176458;
+	--color-primary-80: #104d42;
+	--color-primary-90: #103e37;
+	--color-primary-95: #082c27;
+
+	/* Secondary — cyan. Supports the azure without competing with it; reserved for highlights,
+	   charts and accent surfaces. */
+	--color-secondary-5: #fff6ed;
+	--color-secondary-10: #ffebda;
+	--color-secondary-20: #ffd2b2;
+	--color-secondary-30: #f5af83;
+	--color-secondary-40: #ed945d;
+	--color-secondary-50: #d97337;
+	--color-secondary-60: #b65320;
+	--color-secondary-70: #903d19;
+	--color-secondary-80: #74321a;
+	--color-secondary-90: #5f2b18;
+	--color-secondary-95: #36170d;
+
+	/* Tertiary — muted saffron. The rare warm accent keeps the palette from reading fully cold. */
+	--color-tertiary-0: #FFFF;
+	--color-tertiary-5: #faf8f3;
+	--color-tertiary-10: #f5f1e8;
+	--color-tertiary-20: #eae3d5;
+	--color-tertiary-30: #dbceba;
+	--color-tertiary-40: #c4b39b;
+	--color-tertiary-50: #ac9578;
+	--color-tertiary-60: #8e765a;
+	--color-tertiary-70: #715c45;
+	--color-tertiary-80: #574737;
+	--color-tertiary-90: #40362b;
+	--color-tertiary-95: #251f19;
+
+	/* Success — emerald */
+	--color-success-5: #f0faf2;
+	--color-success-10: #dcf5e2;
+	--color-success-20: #bcecc7;
+	--color-success-30: #8edaa2;
+	--color-success-40: #58bf75;
+	--color-success-50: #339e51;
+	--color-success-60: #267d40;
+	--color-success-70: #1c6434;
+	--color-success-80: #1b502e;
+	--color-success-90: #184328;
+	--color-success-95: #0b2918;
+
+	/* Danger — red */
+	--color-danger-5: #fff3f3;
+	--color-danger-10: #ffe3e3;
+	--color-danger-20: #ffcaca;
+	--color-danger-30: #ffa1a1;
+	--color-danger-40: #f87172;
+	--color-danger-50: #e64c52;
+	--color-danger-60: #ca333e;
+	--color-danger-70: #a62632;
+	--color-danger-80: #8d212d;
+	--color-danger-90: #761e29;
+	--color-danger-95: #481019;
+
+	/* Warning — amber */
+	--color-warning-5: #fff9e8;
+	--color-warning-10: #fff0c4;
+	--color-warning-20: #ffe08c;
+	--color-warning-30: #ffcc52;
+	--color-warning-40: #f8ae22;
+	--color-warning-50: #db8708;
+	--color-warning-60: #b46204;
+	--color-warning-70: #8b4906;
+	--color-warning-80: #733b09;
+	--color-warning-90: #5f310c;
+	--color-warning-95: #371a05;
+
+	/* Info — sky */
+	--color-info-5: #f0f7ff;
+	--color-info-10: #e0eeff;
+	--color-info-20: #bedcff;
+	--color-info-30: #94c5ff;
+	--color-info-40: #63a7eb;
+	--color-info-50: #3586d2;
+	--color-info-60: #226bbb;
+	--color-info-70: #195399;
+	--color-info-80: #19477b;
+	--color-info-90: #193c61;
+	--color-info-95: #0f2847;
+	/* Neutral — greys pulled toward the brand's azure-blue rather than a stock slate, so every
+	   surface, border and label reads as part of the same family as `primary`. `0` stays pure white:
+	   light-theme paper is white, not off-white grey. The steps are spaced so each adjacent pair is
+	   separable at a glance — a 2% step between page and card is what makes a UI look washed out. */
+	--color-neutral-5: #f5f8f6;
+	--color-neutral-10: #e4eae7;
+	--color-neutral-20: #dee6e0;
+	--color-neutral-30: #bccdc5;
+	--color-neutral-40: #8ca49b;
+	--color-neutral-50: #677d74;
+	--color-neutral-60: #596963;
+	--color-neutral-70: #40534c;
+	--color-neutral-80: #30443d;
+	--color-neutral-90: #20332e;
+	--color-neutral-95: #11221e;
+}

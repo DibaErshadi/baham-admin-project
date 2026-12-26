@@ -1,0 +1,53 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+node_modules
+/.pnp
+.pnp.js
+public/sw.js
+
+# testing
+/coverage
+/.vitest/
+.playwright-cli/
+playwright-report/
+test-results/
+*storageState*.json
+
+# next.js
+/.next/
+/out/
+.next
+out
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.claude/settings.local.json
+
+# debug
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files (real values are never committed — see .env.example for the contract)
+.env
+.env.development
+.env.production
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# vercel
+.vercel
+
+# typescript
+next-env.d.ts
+*.tsbuildinfo
+
+

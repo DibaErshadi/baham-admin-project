@@ -1,0 +1,93 @@
+@layer components {
+	[data-sonner-toaster] {
+		z-index: 800 !important;
+		font-family: inherit !important;
+	}
+
+	[data-sonner-toast] {
+		padding: 0.75rem 0.875rem !important;
+		border: 1px solid color-mix(in oklab, var(--color-divider) 35%, transparent) !important;
+		border-radius: var(--radius-xl) !important;
+		background: var(--color-surface-primary) !important;
+		box-shadow: var(--shadow-lg) !important;
+		color: var(--color-text-primary) !important;
+		transition:
+			transform 0.25s var(--ease-premium),
+			opacity 0.25s var(--ease-premium),
+			box-shadow 0.25s var(--ease-premium) !important;
+	}
+
+	[data-sonner-toast]:hover {
+		box-shadow: var(--shadow-xl) !important;
+	}
+
+	[data-sonner-toast] [data-title] {
+		color: inherit !important;
+		font-size: 0.875rem !important;
+		font-weight: 600 !important;
+	}
+
+	[data-sonner-toast] [data-description] {
+		margin-block-start: 0.125rem !important;
+		color: inherit !important;
+		font-size: 0.75rem !important;
+		opacity: 0.82;
+	}
+
+	[data-sonner-toast] button[data-close-button] {
+		width: 1.75rem !important;
+		height: 1.75rem !important;
+		border: 1px solid color-mix(in oklab, currentColor 30%, transparent) !important;
+		border-radius: var(--radius-lg) !important;
+		background: var(--color-surface-primary) !important;
+		color: var(--color-danger) !important;
+		transition:
+			background-color 0.2s var(--ease-premium),
+			color 0.2s var(--ease-premium),
+			transform 0.2s var(--ease-premium) !important;
+	}
+
+	[data-sonner-toast] button[data-close-button]:hover {
+		background: var(--color-danger-fill) !important;
+		color: var(--color-on-danger) !important;
+		transform: scale(1.05);
+	}
+
+	[data-sonner-toast] [data-progress] {
+		height: 0.125rem !important;
+		border-radius: var(--radius-xs) !important;
+		background: currentColor !important;
+		opacity: 0.45;
+	}
+
+	[data-sonner-toast][data-type='success'] {
+		border-color: color-mix(in oklab, var(--color-success) 40%, transparent) !important;
+		background: var(--color-success-fill) !important;
+		color: var(--color-on-success) !important;
+	}
+
+	[data-sonner-toast][data-type='error'] {
+		border-color: color-mix(in oklab, var(--color-danger) 40%, transparent) !important;
+		background: var(--color-danger-fill) !important;
+		color: var(--color-on-danger) !important;
+	}
+
+	[data-sonner-toast][data-type='warning'] {
+		border-color: color-mix(in oklab, var(--color-warning) 40%, transparent) !important;
+		background: var(--color-warning-fill) !important;
+		color: var(--color-on-warning) !important;
+	}
+
+	[data-sonner-toast][data-type='info'] {
+		border-color: color-mix(in oklab, var(--color-info) 40%, transparent) !important;
+		background: var(--color-info-fill) !important;
+		color: var(--color-on-info) !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-sonner-toast],
+		[data-sonner-toast] button[data-close-button] {
+			transition: none !important;
+		}
+	}
+}

@@ -1,0 +1,201 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true,
+	},
+	"files": {
+		"includes": ["src/**", ".claude/scripts/**", "!src/helper/indexed-db/idb-libary", "!src/helper/math-api/asset"],
+		"ignoreUnknown": true,
+	},
+	"formatter": {
+		"enabled": true,
+		"formatWithErrors": false,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineWidth": 120,
+		"lineEnding": "lf",
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							["react", "react/**", "next", "next/**"],
+							":BLANK_LINE:",
+							":NODE:",
+							":PACKAGE:",
+							":BLANK_LINE:",
+							":ALIAS:",
+							":BLANK_LINE:",
+							":PATH:",
+						],
+					},
+				},
+			},
+		},
+	},
+	"linter": {
+		"enabled": true,
+		"domains": {
+			"next": "recommended",
+			"react": "recommended",
+			"test": "recommended",
+		},
+		"rules": {
+			"preset": "recommended",
+			"a11y": {
+				"noStaticElementInteractions": "off",
+				"useAriaPropsSupportedByRole": "off",
+				"useButtonType": "error",
+				"useFocusableInteractive": "off",
+				"useKeyWithClickEvents": "off",
+				"useSemanticElements": "off",
+			},
+			"complexity": {
+				"noStaticOnlyClass": "off",
+				"noThisInStatic": "off",
+				"noUselessFragments": "off",
+				"noUselessSwitchCase": "off",
+				"noUselessTernary": "off",
+				"useLiteralKeys": "off",
+				"useOptionalChain": "off",
+			},
+			"correctness": {
+				"noUnusedFunctionParameters": "warn",
+				"noUnusedImports": "error",
+				"noUnusedVariables": "warn",
+				"useExhaustiveDependencies": "off",
+			},
+			"performance": {
+				"noDynamicNamespaceImportAccess": "off",
+				"noImgElement": "off",
+			},
+			"style": {
+				"noNonNullAssertion": "off",
+				"useTemplate": "off",
+				"useImportType": "error",
+			},
+			"suspicious": {
+				"noArrayIndexKey": "off",
+				"noAssignInExpressions": "warn",
+				"noExplicitAny": "off",
+				"noShadowRestrictedNames": "off",
+				"useIterableCallbackReturn": "off",
+			},
+			"security": {
+				"noDangerouslySetInnerHtml": "off",
+			},
+		},
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "always",
+			"bracketSameLine": false,
+			"bracketSpacing": true,
+			"jsxQuoteStyle": "single",
+			"quoteStyle": "single",
+			"semicolons": "always",
+			"trailingCommas": "all",
+		},
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.d.ts"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedFunctionParameters": "off",
+						"noUnusedImports": "off",
+						"noUnusedVariables": "off",
+					},
+				},
+			},
+		},
+		{
+			"includes": ["src/**/*.ts", "src/**/*.tsx", "!src/tests/**", "!src/services/api/*/type.ts", "!**/*.d.ts"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noExplicitAny": "error",
+					},
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": {
+									"axios": "Use createResource + native-fetch httpClient instead of axios.",
+									"@/zustand/page": "Import store folders directly (e.g. '@/zustand/page/<feature>'), never scope barrels.",
+									"@/zustand/organism": "Import store folders directly, never scope barrels.",
+									"@/zustand/template": "Import store folders directly, never scope barrels.",
+									"@/zustand/universal": "Import store folders directly, never scope barrels.",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			"includes": ["src/components/**/*.ts", "src/components/**/*.tsx"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDefaultExport": "error",
+					},
+				},
+			},
+		},
+		{
+			"includes": ["src/components/atom/**/*.ts", "src/components/atom/**/*.tsx", "src/components/molecule/**/*.ts", "src/components/molecule/**/*.tsx"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": {
+									"@/hooks": "Atoms/molecules must import hooks by direct path (e.g. '@/hooks/use-overlay/use-overlay') to avoid the services graph.",
+									"@/services": "Atoms/molecules must stay pure UI without importing '@/services'.",
+									"axios": "Use createResource + native-fetch httpClient instead of axios.",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			"includes": ["src/zustand/**/*.ts", "src/zustand/**/*.tsx"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": {
+									"@/zustand": "Use relative sibling imports (e.g. '../../create-store') inside src/zustand/**.",
+									"axios": "Use createResource + native-fetch httpClient instead of axios.",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	],
+	"css": {
+		"formatter": {
+			"quoteStyle": "single",
+		},
+		"linter": {
+			"enabled": false,
+		},
+		"parser": {
+			"tailwindDirectives": true,
+		},
+	},
+}

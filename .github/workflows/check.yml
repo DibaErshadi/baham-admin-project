@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: node .claude/scripts/validate-protected-paths.mjs "${{ github.event.pull_request.base.sha || github.event.before }}"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm validate:docs
+      - run: pnpm test:ai-tools
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          SESSION_SECRET: ci-build-only-secret
+          BACKEND_API_URL: http://127.0.0.1:8080

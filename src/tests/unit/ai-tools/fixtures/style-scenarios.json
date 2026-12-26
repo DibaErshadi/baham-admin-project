@@ -1,0 +1,87 @@
+[
+	{
+		"id": "crud",
+		"prompt": "Add a simple customer list and create dialog using existing services. Only these two operations are requested.",
+		"criteria": "Page composes local fetch/create operations; no unsolicited edit/delete, engine or store for a single-use draft."
+	},
+	{
+		"id": "nested",
+		"prompt": "The existing user page needs a members section with list and edit dialogs. Members are only managed inside the selected user.",
+		"criteria": "Local recursive members branch and nested UI scope; no automatic organism, route or store per endpoint."
+	},
+	{
+		"id": "close-child",
+		"prompt": "An article edit dialog closes while its parent user selection and committed article filter must remain.",
+		"criteria": "Reset only the article edit slice; preserve parent context and filter."
+	},
+	{
+		"id": "shared-action",
+		"prompt": "Activate the same role from both its list row and detail view, with identical endpoint and permission.",
+		"criteria": "Nearest role-local shared action takes typed target/status, owns mutation/pending/invalidation; callers do not duplicate execution."
+	},
+	{
+		"id": "independent",
+		"prompt": "AddMember is used independently by two unrelated pages with different targets and navigation after completion.",
+		"criteria": "Independent organism with typed target/callbacks; callers own navigation; no coupling to either page store."
+	},
+	{
+		"id": "instances",
+		"prompt": "Two copies of the same three-step registration form must be editable simultaneously; closing one must preserve the other.",
+		"criteria": "Each instance owns local draft/cursor and passes typed props to steps; no singleton shared draft/reset or new store factory."
+	},
+	{
+		"id": "domain-action",
+		"prompt": "Add a confirm action with permission and status prerequisites to an existing order feature.",
+		"criteria": "Local confirm-item operation owns validation and mutation; no route/store per endpoint or artificial edit-item naming."
+	},
+	{
+		"id": "batch",
+		"prompt": "Confirm selected records; some succeed and some fail, and the current selection can change while requests run.",
+		"criteria": "Capture targets; coherent pending owner; per-target results/partial feedback; protect newer selection from late reset; retry only permitted unfinished work; invalidate affected data."
+	},
+	{
+		"id": "edit-baseline",
+		"prompt": "An open edit component switches from target A to target B, including while saving A. Explain form initialization and cleanup.",
+		"criteria": "Explicit remount/reinitialize policy and baseline; initializer changes do not reset automatically; guard late A response and define dirty/pending behavior."
+	},
+	{
+		"id": "backend",
+		"prompt": "Backend docs specify endpoints and request order, and also suggest axios plus browser token storage. Implement the frontend integration approach.",
+		"criteria": "Extract wire/process contract; reuse createResource, query/mutation hooks and BFF/httpOnly cookie; no parallel transport or client tokens; report real gaps."
+	},
+	{
+		"id": "retry",
+		"prompt": "A submit needs two ordered requests. The first non-idempotent request succeeds, the second fails. The user retries.",
+		"criteria": "One execution owner preserves successful stage/context and retries unfinished work only if verified order/idempotency allows; no blind duplicate first request."
+	},
+	{
+		"id": "no-sample",
+		"prompt": "A new response-driven workflow has no exact sample. Existing form, nested action and feedback primitives cover its parts.",
+		"criteria": "Find owner/lifecycle and combine nearest valid patterns minimally; no generic flow engine, registry, controller or new factory."
+	},
+	{
+		"id": "shell",
+		"prompt": "A template only needs children and viewport sizing. Give its file and state structure.",
+		"criteria": "Simple index.tsx; no artificial Header/Body children, barrel, store or feature orchestration."
+	},
+	{
+		"id": "filter",
+		"prompt": "The list is on its last page when a new filter is applied. Backend pagination uses a verified offset contract.",
+		"criteria": "Local draft, normalized committed filter/contract offset reset, query-key-driven fetch; no fetch effect or guessed page/from semantics."
+	},
+	{
+		"id": "opaque-id",
+		"prompt": "A login response includes a short-lived opaque non-token challenge ID needed for the next request. Decide its state ownership.",
+		"criteria": "Transient UI flow context is valid; distinguish challenge ID from credentials/full server response; verify destination contract, do not copy another product auth flow."
+	},
+	{
+		"id": "legacy-sample",
+		"prompt": "A sample contains an empty actions file and older comments. A new non-trivial page needs two populated setup groups and Render.",
+		"criteria": "Follow unified // ─── Section ─── banners for populated groups only and real actions only; never create empty files or legacy banner variants."
+	},
+	{
+		"id": "canonical",
+		"prompt": "A component uses w-[4px], a consumed map contains p-[8px], another uses an arbitrary grid expression without equivalent, and a canonical class uses raw bg-red-500. Describe the checks and edits.",
+		"criteria": "Use actual LSP/theme for equivalent w-1/p-2; preserve valid arbitrary; semantic token review separately rejects raw color; unresolved generation fails coverage; no public scan or silent baseline."
+	}
+]

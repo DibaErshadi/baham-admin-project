@@ -1,0 +1,162 @@
+@theme {
+	/* ==============================* Semantic — Brand  *============================== */
+	/* A light-theme brand token has to work twice: as a fill under `on-` ink, and as ink itself
+	   (`text-primary`, an outline button, a tinted badge) on `surface-primary`. Both hold only where
+	   the colour clears 4.5:1 against white, so each brand token sits on the darkest step that still
+	   reads as its own hue. The four *state* colours could not satisfy both jobs at once and are
+	   split into an ink token and a `-fill` token below. */
+	--color-primary: var(--color-primary-70);
+	--color-primary-hover: var(--color-primary-80);
+	--color-primary-active: var(--color-primary-20);
+	/* --color-primary-loading: var(--color-primary-70); */
+	--color-primary-focus: var(--color-primary-60);
+	--color-primary-loading: var(--color-primary-70);
+	--color-primary-disabled: var(--color-neutral-10);
+
+	--color-secondary: var(--color-secondary-60);
+	--color-secondary-hover: var(--color-secondary-70);
+	--color-secondary-active: var(--color-secondary-80);
+	--color-secondary-disabled: var(--color-secondary-20);
+
+	--color-tertiary: var(--color-tertiary-70);
+	--color-tertiary-hover: var(--color-tertiary-80);
+	--color-tertiary-active: var(--color-tertiary-90);
+	--color-tertiary-disabled: var(--color-tertiary-40);
+
+	/* Each state carries two tokens. The bare name is *ink* — it clears 4.5:1 as text on white, which
+	   is what forces it onto a dark step. `-fill` is the solid background, paired with `text-on-<x>`.
+	   Before the split one value had to do both jobs, so `bg-warning` was a brown and `bg-success` a
+	   pine green. `danger` is the one hue whose ink step is already vivid enough to fill with, so its
+	   `-fill` is a deliberate alias: `danger-40` clears neither white (3.76) nor dark ink (3.47). */
+	--color-success: var(--color-success-60);
+	--color-success-fill: var(--color-success-40);
+
+
+	--color-danger: var(--color-danger-70);
+	--color-danger-hover: var(--color-danger-80);
+	--color-danger-fill: var(--color-danger-70);
+	--color-danger-disabled: var(--color-neutral-10);
+	--color-danger-focus: var(--color-primary-60);
+	--color-danger-active: var(--color-danger-80);
+
+
+
+
+	/* Amber is the extreme case: no yellow step clears AA against white, so `warning` lands at `-70`
+	   and reads as a deep amber rather than the signal yellow of the fill-only palettes. */
+	--color-warning: var(--color-warning-70);
+	--color-warning-fill: var(--color-warning-50);
+	--color-info: var(--color-info-60);
+	--color-info-fill: var(--color-info-40);
+
+	/* ==============================* Semantic — On-color (ink over a solid fill)  *============================== */
+	/* Pair `bg-<x>` / `bg-<x>-fill` with `text-on-<x>` rather than hardcoding a colour: the ink is
+	   white on the brand fills but dark on the three vivid state fills, and dark theme flips most of
+	   them again. On a *tinted* fill (`bg-danger/10`) the ink is the state colour itself
+	   (`text-danger`) instead, which is why the ink tokens must stay AA against white. */
+	--color-on-primary: var(--color-neutral-0);
+	--color-on-secondary: var(--color-neutral-0);
+	--color-on-tertiary: var(--color-neutral-0);
+	/* The three vivid `-fill` steps are too light for white ink (success 2.54, warning 2.15, info
+	   2.77) and clear comfortably with the darkest neutral instead (7.59 / 8.97 / 6.95). */
+	--color-on-success: var(--color-neutral-90);
+	--color-on-danger: var(--color-neutral-0);
+	--color-on-warning: var(--color-neutral-90);
+	--color-on-info: var(--color-neutral-90);
+	--color-on-neutral: var(--color-neutral-0);
+	--color-on-disabled: var(--color-neutral-60);
+
+	/* ==============================* Semantic — Surface  *============================== */
+	/* `surface-primary` is the paper a card/panel is made of — pure white in light theme, so the
+	   page (`surface-secondary`) reads as the ground it sits on. Depth comes from this step plus
+	   the elevation ramp, not from borders. `surface-tertiary` is the hover/inset layer. */
+	--color-surface-primary: var(--color-tertiary-0);
+	--color-surface-secondary: var(--color-primary-0);
+	--color-surface-tertiary: var(--color-neutral-10);
+
+	/* ==============================* Semantic — Text  *============================== */
+	/* `-85` not `-90`: 16.5:1 on white instead of 19.3:1 — still AAA, without the harshness of a
+	   near-absolute black on a light ground. */
+	--color-text-primary: var(--color-tertiary-0);
+	--color-text-secondary: var(--color-neutral-70);
+	--color-text-tertiary: var(--color-neutral-50);
+	--color-text-disabled: var(--color-neutral-60);
+
+
+	/* ==============================* Semantic — Divider  *============================== */
+	--color-divider: var(--color-neutral-50);
+
+	/* ==============================* Semantic — Shadow  *============================== */
+	/* Drives every `shadow-*` utility through the elevation ramp in `media.css`. Tinted toward the
+	   brand azure rather than neutral black — a grey shadow on a white surface reads as dirt. */
+	--shadow-color: rgb(13 42 82 / 0.14);
+}
+
+:root[data-theme='dark'] {
+	/* ==============================* Semantic — Brand  *============================== */
+	/* Dark fills are the *light* end of each ramp, so the same token works as a fill (with dark ink)
+	   and as text on a dark surface. Hover/active step lighter — brighter reads as more active —
+	   while disabled steps darker so it recedes instead of shouting. */
+	/* `-30` rather than `-20`: at `-20` the fill is a pale blue that reads as disabled next to
+	   the saturated state colours. `-30` keeps its chroma and still clears AA both ways. */
+	--color-primary: var(--color-primary-30);
+	--color-primary-hover: var(--color-primary-20);
+	--color-primary-active: var(--color-primary-10);
+	--color-primary-disabled: var(--color-primary-60);
+
+	--color-secondary: var(--color-secondary-30);
+	--color-secondary-hover: var(--color-secondary-20);
+	--color-secondary-active: var(--color-secondary-10);
+	--color-secondary-disabled: var(--color-secondary-70);
+
+	--color-tertiary: var(--color-tertiary-40);
+	--color-tertiary-hover: var(--color-tertiary-30);
+	--color-tertiary-active: var(--color-tertiary-20);
+	--color-tertiary-disabled: var(--color-tertiary-70);
+
+	/* State hues lift one or two steps so they still clear 4.5:1 as text on `surface-secondary`;
+	   `danger` needs two (at `-50` it reads 2.98 there). */
+	--color-success: var(--color-success-40);
+	--color-danger: var(--color-danger-30);
+	--color-warning: var(--color-warning-40);
+	--color-info: var(--color-info-30);
+
+	/* Dark fills are already the light end of each ramp, so ink and fill coincide here and `-fill` is
+	   a pure alias — the split only has to exist in light theme, but the names must resolve in both. */
+	--color-success-fill: var(--color-success);
+	--color-danger-fill: var(--color-danger);
+	--color-warning-fill: var(--color-warning);
+	--color-info-fill: var(--color-info);
+
+	/* ==============================* Semantic — On-color (ink over a solid fill)  *============================== */
+	/* Dark-theme brand/state fills are light, so their ink is dark — except `neutral`, whose fill is
+	   the mid-grey divider and only clears 4.5:1 against white. */
+	--color-on-primary: var(--color-neutral-90);
+	--color-on-secondary: var(--color-neutral-90);
+	--color-on-tertiary: var(--color-neutral-90);
+	--color-on-success: var(--color-neutral-90);
+	--color-on-danger: var(--color-neutral-90);
+	--color-on-warning: var(--color-neutral-90);
+	--color-on-info: var(--color-neutral-90);
+	--color-on-neutral: var(--color-neutral-0);
+
+	/* ==============================* Semantic — Surface  *============================== */
+	/* Same roles, same physics: `surface-primary` is still the paper and `surface-secondary` still the
+	   ground it sits on — but in the dark the paper is the *lighter* value, because a raised surface
+	   catches light. Flipping only the values keeps every `bg-surface-*` call site correct. */
+	--color-surface-primary: var(--color-neutral-85);
+	--color-surface-secondary: var(--color-neutral-90);
+	--color-surface-tertiary: var(--color-neutral-80);
+
+	/* ==============================* Semantic — Text  *============================== */
+	--color-text-primary: var(--color-neutral-10);
+	
+	--color-text-secondary: var(--color-neutral-20);
+	--color-text-tertiary: var(--color-neutral-30);
+
+	/* ==============================* Semantic — Divider  *============================== */
+	--color-divider: var(--color-neutral-60);
+
+	/* ==============================* Semantic — Shadow  *============================== */
+	--shadow-color: rgb(0 0 0 / 0.55);
+}
